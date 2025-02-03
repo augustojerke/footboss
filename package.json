@@ -25,6 +25,7 @@
     "@electron-toolkit/utils": "^3.0.0",
     "@prisma/client": "^6.3.0",
     "@tailwindcss/typography": "^0.5.16",
+    "axios": "^1.7.9",
     "clsx": "^2.1.1",
     "electron-updater": "^6.1.7",
     "prisma": "^6.3.0",
