@@ -15,7 +15,7 @@ export default function BotaoAbrir({ text, size = "small", ...props }: ButtonPro
 
   return (
     <button
-      className={`bg-black text-white rounded-2xl font-extrabold ${sizeClass} hover:bg-[#01532c] font-black transition duration-400 text-3xl`}
+      className={`bg-black text-white rounded-2xl font-extrabold ${sizeClass} hover:bg-[#01532c] transition duration-400 text-2xl`}
       {...props}
     >
       {text}
