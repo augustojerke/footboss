@@ -1,0 +1,18 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Campeonato{
+  camp_id           Int   @id @default(autoincrement())
+  camp_idsofascore  Int
+  camp_nome         String
+  camp_divisao      Int
+}
+
+model Time{
+  time_id           Int   @id @default(autoincrement())
+  time_idsofascore  Int
+  time_nome         String
+  time_divisao      Int
+}
