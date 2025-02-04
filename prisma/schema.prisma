@@ -1,18 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
 datasource db {
   provider = "sqlite"
   url      = "file:./dev.db"
 }
 
 model Campeonato{
-  camp_id           Int   @id @default(autoincrement())
-  camp_idsofascore  Int
-  camp_nome         String
-  camp_divisao      Int
+  camp_id                   Int   @id @default(autoincrement())
+  camp_idsofascore          Int  
+  camp_nome                 String
+  camp_divisaoinferior      Int?
+  camp_divisaosuperior      Int?
+  camp_idtemporadasofascore Int?
+  camp_nivel                Int?
 }
 
-model Time{
-  time_id           Int   @id @default(autoincrement())
-  time_idsofascore  Int
-  time_nome         String
-  time_divisao      Int
+model Time {
+  time_id                Int   @id @default(autoincrement())
+  time_idsofascore       Int
+  time_nome              String
+  time_divisao           Int
+  tec_id                 Int   @unique
+  time_cidade            String?
+  time_estadio           String?
+  time_datafundacao      DateTime?
+  time_capacidadeestadio Int?
+  time_tag               String?
+
+  tecnico                Tecnico @relation(fields: [tec_id], references: [tec_id])
+  jogadores              Jogador[]
+}
+
+model Tecnico {
+  tec_id   Int   @id @default(autoincrement())
+  tec_nome String
+
+  time     Time?
+}
+
+model Jogador {
+  jog_id             Int   @id @default(autoincrement())
+  jog_nome           String
+  time_id            Int
+  jog_nomecamisa     String
+  jog_numerocamisa   Int
+  jog_idsofascore    Int
+  jog_posicao        String
+  jog_altura         Int
+  jog_pedominante    Int
+  jog_nacionalidade  String
+  jog_datanascimento DateTime
+  jog_valormercado   Decimal
+  jog_datacontrato   DateTime?
+
+  time               Time @relation(fields: [time_id], references: [time_id])
+  estatistica        Estatistica[]
+}
+
+model Estatistica{
+  est_id           Int   @id @default(autoincrement())
+  jog_id           Int
+  est_overall      Int
+  est_ataque       Int
+  est_defesa       Int
+  est_criatividade Int
+  est_ano          Int
+
+  jogador         Jogador @relation(fields: [jog_id], references: [jog_id])
 }
