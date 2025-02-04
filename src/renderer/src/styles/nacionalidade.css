@@ -1,0 +1,95 @@
+/* Estilização do contêiner principal */
+.nacionalidade-container {
+    background-image: url('../src/assets/times/EstadioFundo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    position: relative; /* Necessário para posicionamento absoluto dos filhos */
+  }
+  
+    /* Retângulo preto transparente */
+    .retangulo-transparente {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    height: 80%;
+    background-color: rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, -50%);
+  }
+
+  /* Logo FB */
+  .logo-fb {
+    position: absolute;
+    background-image: url('../src/assets/times/FB.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 320px;
+    width: 320px;
+    top: -65px;
+  }
+  
+  /* Botão centralizado */
+  .botao-centralizado {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  /* Logo FB25 */
+  .logo-fb25 {
+    position: absolute;
+    background-image: url('../src/assets/times/FB25P.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 150px;
+    width: 150px;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .carrossel-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 150px; /* Espaçamento entre o carrossel e o botão */
+  }
+  
+  .carrossel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .carrossel-slide {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    margin: 0 20px;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0);
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .carrossel-botao {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    transition: transform 0.2s;
+  }
+  
+  .carrossel-botao:hover {
+    transform: scale(1);
+  }
+  
