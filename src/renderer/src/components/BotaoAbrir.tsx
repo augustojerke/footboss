@@ -10,8 +10,8 @@ export default function BotaoAbrir({ text, size = "small", ...props }: ButtonPro
   size === "small"
     ? "px-4 py-2 text-base" 
     : size === "large"
-    ? "px-6 py-3 text-xl" 
-    : "px-5 py-2.5 text-lg"; 
+    ? "px-10 py-3 text-2xl" 
+    : "px-10 py-3 text-2xl"; 
 
   return (
     <button

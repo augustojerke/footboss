@@ -35,7 +35,7 @@
   /* Botão centralizado */
   .botao-centralizado {
     position: absolute;
-    bottom: 125px;
+    bottom: 60px;
     left: 50%;
     transform: translateX(-50%);
   }
@@ -51,5 +51,45 @@
     bottom: -80px;
     left: 50%;
     transform: translateX(-50%);
+  }
+  
+  .carrossel-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 150px; /* Espaçamento entre o carrossel e o botão */
+  }
+  
+  .carrossel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .carrossel-slide {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    margin: 0 20px;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0);
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .carrossel-botao {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    transition: transform 0.2s;
+  }
+  
+  .carrossel-botao:hover {
+    transform: scale(1);
   }
   
