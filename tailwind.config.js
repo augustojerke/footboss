@@ -3,7 +3,11 @@
 module.exports = {
   content: ['./src/renderer/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {}
+    extend: {
+      fontFamily: {
+        poppins: ['Poppins', 'sans-serif'],
+      },
+    }
   },
   plugins: [require('@tailwindcss/typography')]
 }
