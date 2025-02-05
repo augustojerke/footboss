@@ -44,11 +44,11 @@ model Jogador {
   jog_nome           String
   time_id            Int
   jog_nomecamisa     String
-  jog_numerocamisa   Int
+  jog_numerocamisa   Int?
   jog_idsofascore    Int
   jog_posicao        String
   jog_altura         Int
-  jog_pedominante    Int
+  jog_pedominante    String
   jog_nacionalidade  String
   jog_datanascimento DateTime
   jog_valormercado   Decimal
@@ -62,7 +62,7 @@ model Estatistica{
   est_id           Int   @id @default(autoincrement())
   jog_id           Int
   est_overall      Int
-  est_ataque       Int
+  est_ataque       Int?
   est_defesa       Int
   est_criatividade Int
   est_ano          Int
