@@ -10,6 +10,15 @@
     position: relative; /* Necessário para posicionamento absoluto dos filhos */
   }
   
+  .nacionalidade-container h1 {
+    font-family: 'Arial', sans-serif; /* Ou a fonte que o botão usa */
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    padding-top: 12px; /* Padrão de padding similar ao do botão */
+    text-align: center;
+  }
+
     /* Retângulo preto transparente */
     .retangulo-transparente {
     position: absolute;
@@ -27,9 +36,10 @@
     background-image: url('../src/assets/times/FB.png');
     background-size: contain;
     background-repeat: no-repeat;
-    height: 320px;
-    width: 320px;
-    top: -65px;
+    height: 350px;
+    width: 350px;
+    top: -60px;
+    left: 10px;
   }
   
   /* Botão centralizado */
@@ -67,14 +77,12 @@
   }
   
   .carrossel-slide {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: white;
-    margin: 0 20px;
-    padding: 10px 20px;
-    background: rgba(0, 0, 0, 0);
-    border-radius: 8px;
-    text-align: center;
+    padding: 80px;
+    display: flex; /* Torna o container flexível */
+    justify-content: center; /* Centraliza a imagem horizontalmente */
+    align-items: center; /* Centraliza a imagem verticalmente */
+    width: 100%; /* Faz a imagem ocupar toda a largura do container */
+    height: 100%; /* Faz a imagem ocupar toda a altura do container */
   }
   
   .carrossel-botao {
@@ -82,14 +90,14 @@
     border: none;
     color: white;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px;
     transition: transform 0.2s;
   }
   
   .carrossel-botao:hover {
     transform: scale(1);
   }
-  
+
+  audio {
+    width: 100%; /* Ajusta o player de áudio para a largura do container */
+    margin-top: 20px; /* Espaço acima do player */
+  }
