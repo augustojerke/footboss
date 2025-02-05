@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Campeonato" ADD COLUMN "camp_nivel" INTEGER;
