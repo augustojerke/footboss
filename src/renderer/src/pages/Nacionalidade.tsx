@@ -1,17 +1,36 @@
 import BotaoAbrir from "@renderer/components/BotaoAbrir";
 import BotaoCarrossel from "@renderer/components/BotaoCarrossel";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "../styles/nacionalidade.css";
 
 export function Nacionalidade() {
-  // Array de URLs ou caminhos das imagens
   const slides = [
-"/src/assets/times_car/Gremio_car.png",
-"/src/assets/times_car/Atlético Mineiro.png",
-"/src/assets/times_car/Cruzeiro.png"
+    "/src/assets/times_car/AtleticoMineiro.png",
+    "/src/assets/times_car/Gremio.png",
+    "/src/assets/times_car/Inter.png",
+    "/src/assets/times_car/Palmeiras.png",
+    "/src/assets/times_car/Santos.png",
+    "/src/assets/times_car/SaoPaulo.png"
   ];
 
   const [currentSlide, setCurrentSlide] = useState(0);
+  const audioRef = useRef<HTMLAudioElement>(null); // referência do áudio
+  const autoPlayButtonRef = useRef<HTMLButtonElement>(null); // referência do botão invisível
+
+  // Função para simular um clique no botão invisível
+  useEffect(() => {
+    // Garante que a música seja tocada assim que o componente for montado
+    if (audioRef.current) {
+      audioRef.current.play().catch((error) => {
+        console.error("Erro ao tentar tocar a música:", error);
+      });
+    }
+    
+    // Simula um clique no botão invisível para garantir que o áudio toque
+    if (autoPlayButtonRef.current) {
+      autoPlayButtonRef.current.click();
+    }
+  }, []); // O array vazio faz com que o efeito execute apenas uma vez, na montagem
 
   const handleNext = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -23,15 +42,11 @@ export function Nacionalidade() {
 
   return (
     <div className="nacionalidade-container">
-      {/* Retângulo preto transparente centralizado */}
       <div className="retangulo-transparente">
-        {/* Carrossel de imagens */}
+        <h1>ESCOLHA SEU CLUBE DO CORAÇÃO</h1>
         <div className="carrossel-container">
           <div className="carrossel">
-            {/* Botão para slide anterior */}
             <BotaoCarrossel direction="left" onClick={handlePrev} />
-            
-            {/* Imagem atual */}
             <div className="carrossel-slide">
               <img
                 src={slides[currentSlide]}
@@ -39,23 +54,26 @@ export function Nacionalidade() {
                 className="carrossel-imagem"
               />
             </div>
-            
-            {/* Botão para próximo slide */}
             <BotaoCarrossel direction="right" onClick={handleNext} />
           </div>
         </div>
 
-        {/* Botão centralizado na parte inferior */}
         <div className="botao-centralizado">
-          <BotaoAbrir text="SELECIONAR" size="large" />
+          <BotaoAbrir text="ESCOLHER" size="large" />
         </div>
       </div>
 
-      {/* Imagem de fundo do logo FB */}
       <div className="logo-fb"></div>
-
-      {/* Imagem de fundo do logo FB25 */}
       <div className="logo-fb25"></div>
+
+      {/* Música de fundo */}
+      <audio ref={audioRef} loop>
+        <source src="/src/assets/Msc/Glass Animals - Heat Waves.mp3" type="audio/mp3" />
+        Seu navegador não suporta a tag de áudio.
+      </audio>
+
+      {/* Botão invisível para contornar o autoplay no Electron */}
+      <button ref={autoPlayButtonRef} style={{ display: "none" }} />
     </div>
   );
 }
