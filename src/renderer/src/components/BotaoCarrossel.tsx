@@ -13,7 +13,7 @@ export default function CarouselButton({ direction, onClick, ...props }: Carouse
     <button
       onClick={onClick}
       className={`absolute top-1/2 transform -translate-y-1/2 ${
-        direction === "left" ? "left-20" : "right-20"
+        direction === "left" ? "left-40" : "right-40"
       } text-white p-3 rounded-full hover:text-[#01532c] transition duration-300 flex items-center justify-center`}
       {...props}
     >

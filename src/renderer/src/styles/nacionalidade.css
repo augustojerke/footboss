@@ -42,14 +42,26 @@
     left: 10px;
   }
   
-  /* Botão centralizado */
-  .botao-centralizado {
+  /* Botão avancar */
+  .botao-avancar {
     position: absolute;
     bottom: 60px;
-    left: 50%;
+    left: 60%;
+    transform: translateX(-50%);
+  }
+
+  /* Botão avancar */
+  .botao-retornar {
+    position: absolute;
+    bottom: 60px;
+    left: 40%;
     transform: translateX(-50%);
   }
   
+  .botao-retornar button:hover {
+    background-color: red;
+  }
+
   /* Logo FB25 */
   .logo-fb25 {
     position: absolute;
@@ -77,7 +89,7 @@
   }
   
   .carrossel-slide {
-    padding: 80px;
+    padding: 150px;
     display: flex; /* Torna o container flexível */
     justify-content: center; /* Centraliza a imagem horizontalmente */
     align-items: center; /* Centraliza a imagem verticalmente */
@@ -101,3 +113,70 @@
     width: 100%; /* Ajusta o player de áudio para a largura do container */
     margin-top: 20px; /* Espaço acima do player */
   }
+
+  .player-musica {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+  }
+  
+  /* Área destinada ao texto (nome da música) */
+  .player-text {
+    color: white;
+    font-size: 14px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 120px;
+  }
+  
+  .player-text p {
+    white-space: nowrap;
+    color: white;
+    font-size: 14px;
+    margin: 0;
+    /* Se o texto for maior que a área, ele rolará */
+    animation: scroll-text 10s linear infinite;
+  }
+  
+  /* Área dos botões */
+  .player-buttons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 10px;
+    flex-shrink: 0;
+  }
+  
+  .player-buttons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    /* Garante que os botões fiquem acima do texto, se necessário */
+    z-index: 2;
+  }
+  
+  .player-buttons button svg {
+    color: white;
+    width: 24px;
+    height: 24px;
+  }
+  
+  /* Animação de rolagem para o texto */
+  @keyframes scroll-text {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+  
+  
+  
