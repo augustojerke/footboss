@@ -4,16 +4,14 @@ import axios from 'axios';
 const prisma = new PrismaClient()
 
 export async function atualizarDados() {
+	await deletarTabelas();
 	const campeonatos: Campeonato[] = await prisma.campeonato.findMany();
-
 	await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
 		await Promise.all(campeonatos.map(c => cadastrarTimes(tx, c)));
-		console.log("Cadastro de Times Concluído");
 
 		const times: Time[] = await tx.time.findMany();
 
 		await Promise.all(times.map(t => {
-			console.log('-------------Cadastrando Jogadores do Time: ' + t.time_nome + "-------------------");
 			return cadastrarJogadores(tx, t);
 		}));
 	},
@@ -68,8 +66,7 @@ async function cadastrarJogadores(tx: Prisma.TransactionClient, time: Time) {
 				jog_datacontrato: new Date(jog.player.contractUntilTimestamp ?? "2027-12-12"),
 			}
 		})
-		await cadastrarEstatisticasJogador(tx, novoJogador.jog_id, novoJogador.jog_idsofascore, time);
-		console.log("Cadastrado jogador: " + jog.player.name);
+		await cadastrarEstatisticasJogador(tx, novoJogador.jog_id, novoJogador.jog_idsofascore, time, jog.player.position, jog);
 	}
 }
 
@@ -77,38 +74,32 @@ async function cadastrarEstatisticasJogador(
 	tx: Prisma.TransactionClient,
 	id_jogador: number,
 	id_sofascore: number,
-	time: Time
+	time: Time,
+	posicao: any,
+	jog: any
 ) {
 	const nivelTime = await tx.campeonato.findFirst({ where: { camp_id: time.time_divisao } })
 	const urlEstatistica = `https://www.sofascore.com/api/v1/player/${id_sofascore}/attribute-overviews`
 	try {
 		const estatisticasJogador = await axios.get(urlEstatistica);
-		await criarEstatistica(tx, id_jogador, estatisticasJogador, nivelTime?.camp_nivel)
+		await criarEstatistica(tx, id_jogador, estatisticasJogador, nivelTime?.camp_nivel, posicao, jog)
 	}
 	catch {
-		await criarEstatisticaRandomica(tx, id_jogador, nivelTime?.camp_nivel);
+		await criarEstatisticaRandomica(tx, id_jogador, nivelTime?.camp_nivel, posicao, jog);
 	}
 }
 
-async function criarEstatistica(
-	tx: Prisma.TransactionClient,
-	id_jogador: number,
-	estatisticasJogador: any,
-	nivel: any
-) {
-	const balanco = await calcularBalancoJogador(nivel)
-	if (estatisticasJogador.position != 'G') {
+async function criarEstatistica(tx: Prisma.TransactionClient, id_jogador: number, estatisticasJogador: any, nivel: any, posicao: any, jog: any) {
+	const balanco = await calcularBalancoJogador(nivel, jog);
+	if (posicao != 'G') {
 		await tx.estatistica.create({
 			data: {
 				jog_id: id_jogador,
 				est_ano: 2025,
-				est_ataque: +estatisticasJogador.data.playerAttributeOverviews[1].attacking + balanco,
-				est_criatividade: +estatisticasJogador.data.playerAttributeOverviews[1].creativity + balanco,
-				est_defesa: +estatisticasJogador.data.playerAttributeOverviews[1].defending + balanco,
-				est_overall: await calcularOverall(
-					estatisticasJogador.data.playerAttributeOverviews[1],
-					balanco
-				)
+				est_ataque: Math.round((+estatisticasJogador.data.playerAttributeOverviews[0].attacking) / 2),
+				est_criatividade: Math.round((+estatisticasJogador.data.playerAttributeOverviews[0].creativity) / 2),
+				est_defesa: Math.round((+estatisticasJogador.data.playerAttributeOverviews[0].defending) / 2),
+				est_overall: Math.round(await calcularOverall(estatisticasJogador.data.playerAttributeOverviews[0], balanco) / 2)
 			}
 		})
 	} else {
@@ -128,9 +119,11 @@ async function criarEstatistica(
 async function criarEstatisticaRandomica(
 	tx: Prisma.TransactionClient,
 	id_jogador: number,
-	nivel: any
+	nivel: any,
+	posicao: any,
+	jog: any
 ) {
-	const balanco = calcularBalancoJogador(nivel)
+	const balanco = calcularBalancoJogador(nivel, null)
 	await tx.estatistica.create({
 		data: {
 			jog_id: id_jogador,
@@ -143,21 +136,31 @@ async function criarEstatisticaRandomica(
 	})
 }
 
-async function calcularBalancoJogador(nivel: any) {
+async function calcularBalancoJogador(nivel: any, jog: any) {
+	let valorMercadoJogador = 0;
+	if (jog != null) {
+		valorMercadoJogador = Math.round(jog.player.proposedMarketValueRaw.value / 1000000);
+		if (valorMercadoJogador > 30) {
+			valorMercadoJogador = Math.round(valorMercadoJogador / 3);
+		}
+		else if (valorMercadoJogador > 15) {
+			valorMercadoJogador = Math.round(valorMercadoJogador / 2);
+		}
+	}
 	switch (nivel) {
 		case 1:
-			return 8
+			return 10 + valorMercadoJogador
 		case 2:
-			return 0
+			return valorMercadoJogador
 		case 3:
-			return -8
+			return -10 + valorMercadoJogador
 		default:
-			return 0
+			return valorMercadoJogador
 	}
 }
 
 async function calcularOverall(est: any, balanco: any) {
-	return Math.round((est.attacking + est.defending + est.creativity + est.technical + est.tactical + (balanco * 3)) / 5)
+	return Math.round((est.attacking + est.defending + est.creativity + est.technical + est.tactical + (balanco * 5)) / 5)
 }
 
 async function calcularOverallGoleiro(est: any, balanco: any) {
@@ -180,6 +183,17 @@ async function buscarInfosTime(idsofascore: number) {
 		tag: info.nameCode ?? null,
 		dataFundacao: info.foundationDateTimestamp ?? null
 	}
+}
+
+async function deletarTabelas() {
+	await prisma.estatistica.deleteMany();
+	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Estatistica';`
+	await prisma.jogador.deleteMany();
+	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Jogador';`
+	await prisma.time.deleteMany();
+	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Time';`
+	await prisma.tecnico.deleteMany();
+	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Tecnico';`
 }
 
 atualizarDados()

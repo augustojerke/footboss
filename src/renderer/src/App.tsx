@@ -6,7 +6,7 @@ export function App(){
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Nacionalidade/>} />        
+        <Route path="/" element={<Nacionalidade/>} />     
       </Routes>
     </Router>
   )
