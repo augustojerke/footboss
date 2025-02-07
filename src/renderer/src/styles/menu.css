@@ -12,21 +12,46 @@
 
   .retangulo-inicio {
     position: absolute;
-    top: 40%;
+    top: 31%;
     left: 30%;
-    width: 35%;
-    height: 35%;
-    background-color: rgba(0, 0, 0, 1);
+    width: 37%;
+    height: 40%;
     transform: translate(-50%, -50%);
   }
 
   .retangulo-carregar {
     position: absolute;
-    top: 75%;
+    top: 70.5%;
     left: 30%;
-    width: 35%;
-    height: 30%;
-    background-color: rgba(0, 0, 0, 1);
+    width: 37%;
+    height: 35%;
+    transform: translate(-50%, -50%);
+  }
+
+  .retangulo-1 {
+    position: absolute;
+    top: 23.5%;
+    left: 68%;
+    width: 37%;
+    height: 25%;
+    transform: translate(-50%, -50%);
+  }
+
+  .retangulo-2 {
+    position: absolute;
+    top: 49.5%;
+    left: 68%;
+    width: 37%;
+    height: 25%;
+    transform: translate(-50%, -50%);
+  }
+
+  .retangulo-3 {
+    position: absolute;
+    top: 75.5%;
+    left: 68%;
+    width: 37%;
+    height: 25%;
     transform: translate(-50%, -50%);
   }
 
