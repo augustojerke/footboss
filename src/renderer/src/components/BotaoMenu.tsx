@@ -8,14 +8,40 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   left?: string;
 }
 
-export default function BotaoAbrir({ text, width = "110%", height = "90%", top = "45%", left = "46%", ...props }: ButtonProps) {
+export default function BotaoAbrir({
+  text,
+  width = "110%",
+  height = "90%",
+  top = "45%",
+  left = "46%",
+  ...props
+}: ButtonProps) {
   return (
     <button
-      className={`bg-black text-white absolute transform -translate-x-1/2 -translate-y-1/2 border-2 border-transparent hover:border-white hover:bg-cyan-500 transition duration-300 text-left pl-4`}
-      style={{ width, height, top, left }}
+      className={`bg-black text-white border-4 border-transparent hover:border-white hover:bg-cyan-500 transition duration-100 pt-5 relative text-4xl font-semibold`}
+      style={{
+        width,
+        height,
+        top,
+        left,
+        transform: "translate(-50%, -50%)",
+        textAlign: "left", 
+      }}
       {...props}
     >
-      {text}
+      <span
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          paddingLeft: "30px", // Ajusta o espaçamento do texto à esquerda
+          paddingTop: "10px",   // Ajusta o espaçamento do texto ao topo
+        }}
+      >
+        {text}
+      </span>
     </button>
   );
 }
+
+
