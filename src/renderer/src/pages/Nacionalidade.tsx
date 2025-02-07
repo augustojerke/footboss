@@ -91,7 +91,7 @@ export function Nacionalidade() {
   return (
     <div className="nacionalidade-container">
       <div className="retangulo-transparente">
-        <h1>{currentCarousel === 1 ? "ESCOLHA O PAÍS DO SEU CLUBE FAVORITO!" : "TIMES DO BRASIL"}</h1>
+        <h1>{currentCarousel === 1 ? "ESCOLHA O PAÍS DO SEU CLUBE FAVORITO" : "TIMES DO BRASIL"}</h1>
         <div className="carrossel-container">
           <div className="carrossel">
             <BotaoCarrossel direction="left" onClick={handlePrev} />
@@ -114,7 +114,7 @@ export function Nacionalidade() {
               text="ESCOLHER"
               size="large"
               onClick={() => {
-                navigate("menu"); // Navegar para a próxima página
+                navigate("/menu"); // Navegar para a próxima página
               }}
             />
           )}

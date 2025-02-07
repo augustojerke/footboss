@@ -48,7 +48,10 @@ export function Menu() {
     return (
         <div className="menu-container">
             <div className="retangulo-inicio">
-                <BotaoMenu text="INICIAR" width="110%" height="110%" top="52%" left="50%" />
+                <BotaoMenu text="INICIAR" width="110%" height="110%" top="52%" left="50%" 
+                    onClick={() => {
+                        navigate("/Iniciar"); // Navegar para a próxima página
+                    }}/>
             </div>
             <div className="retangulo-carregar">
                 <BotaoMenu text="CARREGAR" width="110%" height="100%" top="55%" left="50%" />

@@ -1,13 +1,13 @@
 /* Estilização do contêiner principal */
 .menu-container {
-    background-image: url('../src/assets/times/EstadioFundo.png');
+    background-image: url('../src/assets/times/Estadio.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     height: 100vh;
     width: 100%;
     overflow: hidden;
-    position: relative; /* Necessário para posicionamento absoluto dos filhos */
+    position: relative; 
   }
 
   .retangulo-inicio {

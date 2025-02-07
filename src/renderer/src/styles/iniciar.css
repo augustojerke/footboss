@@ -1,0 +1,140 @@
+.iniciar-container {
+  background-image: url('../src/assets/times/EstadioFundo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+  /* Retângulo preto transparente */
+  .retangulo-escuro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  height: 80%;
+  background-color: rgba(0, 0, 0, 1);
+  transform: translate(-50%, -50%);
+  position: relative;
+}
+
+.retangulo-verde {
+  position: absolute;
+  top: 54%;
+  left: 18.8%;
+  width: 35%;
+  height: 87%;
+  background-color: #01532c;
+  transform: translate(-50%, -50%);
+}
+
+.retangulo-verdeInfo {
+  position: absolute;
+  top: 23%;
+  left: 68%;
+  width: 61.5%;
+  height: 40%;
+  background-color: #01532c;
+  transform: translate(-50%, -50%);
+}
+
+/* Logo FB */
+.logo-fb {
+  position: absolute;
+  background-image: url('../src/assets/times/FB.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  height: 350px;
+  width: 350px;
+  top: -60px;
+  left: 10px;
+}
+
+/* Logo FB25 */
+.logo-fb25 {
+  position: absolute;
+  background-image: url('../src/assets/times/FB25P.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  height: 150px;
+  width: 150px;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+audio {
+  width: 100%; /* Ajusta o player de áudio para a largura do container */
+  margin-top: 20px; /* Espaço acima do player */
+}
+
+.player-musica {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+/* Área destinada ao texto (nome da música) */
+.player-text {
+  width: 150px;
+  color: white;
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.player-text p {
+  white-space: nowrap;
+  color: white;
+  font-size: 14px;
+  margin: 0;
+  /* Se o texto for maior que a área, ele rolará */
+  animation: scroll-text 10s linear infinite;
+}
+
+/* Área dos botões */
+.player-buttons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+
+.player-buttons button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* Garante que os botões fiquem acima do texto, se necessário */
+  z-index: 2;
+}
+
+.player-buttons button svg {
+  color: white;
+  width: 24px;
+  height: 24px;
+}
+
+/* Animação de rolagem para o texto */
+@keyframes scroll-text {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+
