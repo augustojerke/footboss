@@ -109,8 +109,8 @@ async function criarEstatistica(tx: Prisma.TransactionClient, id_jogador: number
 				est_ano: 2025,
 				est_ataque: 0,
 				est_criatividade: 0,
-				est_defesa: await calcularOverallGoleiro(estatisticasJogador, balanco),
-				est_overall: await calcularOverallGoleiro(estatisticasJogador, balanco)
+				est_defesa: Math.round(await calcularOverallGoleiro(estatisticasJogador.data.playerAttributeOverviews[0], balanco) / 2),
+				est_overall: Math.round(await calcularOverallGoleiro(estatisticasJogador.data.playerAttributeOverviews[0], balanco) / 2)
 			}
 		})
 	}
@@ -164,7 +164,7 @@ async function calcularOverall(est: any, balanco: any) {
 }
 
 async function calcularOverallGoleiro(est: any, balanco: any) {
-	return Math.round((est.saves + est.aerial + est.anticipation + balanco * 3) / 3)
+	return Math.round((est.saves + est.aerial + est.anticipation + (balanco * 3)) / 3)
 }
 
 async function cadastrarTecnico(tx: Prisma.TransactionClient, nome: string) {
