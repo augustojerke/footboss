@@ -3,6 +3,7 @@ import BotaoMenu from "@renderer/components/BotaoMenu";
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay, FaStepBackward, FaStepForward } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { LogoFb25 } from "../components/LogoFb25";
 import "../styles/menu.css";
 
 export function Menu() {
@@ -48,10 +49,10 @@ export function Menu() {
     return (
         <div className="menu-container">
             <div className="retangulo-inicio">
-                <BotaoMenu text="INICIAR" width="110%" height="110%" top="52%" left="50%" 
+                <BotaoMenu text="INICIAR" width="110%" height="110%" top="52%" left="50%"
                     onClick={() => {
-                        navigate("/Iniciar"); // Navegar para a próxima página
-                    }}/>
+                        navigate("/LoadingIniciar");
+                    }} />
             </div>
             <div className="retangulo-carregar">
                 <BotaoMenu text="CARREGAR" width="110%" height="100%" top="55%" left="50%" />
@@ -67,8 +68,7 @@ export function Menu() {
                 <BotaoMenu text="3" width="110%" height="102%" top="55.5%" left="59%" />
             </div>
 
-            <div className="logo-fb"></div>
-            <div className="logo-fb25"></div>
+            <LogoFb25 />
 
             {/* Player de Música */}
             <div className="player-musica">

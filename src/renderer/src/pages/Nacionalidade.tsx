@@ -4,6 +4,7 @@ import BotaoCarrossel from "@renderer/components/BotaoCarrossel";
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay, FaStepBackward, FaStepForward } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { LogoFb25 } from "../components/LogoFb25";
 import "../styles/nacionalidade.css";
 
 export function Nacionalidade() {
@@ -129,8 +130,7 @@ export function Nacionalidade() {
         </div>
       </div>
 
-      <div className="logo-fb"></div>
-      <div className="logo-fb25"></div>
+      <LogoFb25 />
 
       {/* Player de Música */}
       <div className="player-musica">

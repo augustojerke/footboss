@@ -1,6 +1,7 @@
 import { musicas } from "@renderer/assets/nacionalidadesAssests";
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay, FaStepBackward, FaStepForward } from "react-icons/fa";
+import { LogoFb25 } from "../components/LogoFb25";
 import "../styles/iniciar.css";
 
 export function Iniciar() {
@@ -46,7 +47,7 @@ export function Iniciar() {
       buttonSoundRef.current.play().catch((error) => console.error("Erro ao tocar som do botão:", error));
     }
   };
-  
+
   return (
     <div className="iniciar-container">
       <div className="retangulo-escuro">
@@ -54,8 +55,7 @@ export function Iniciar() {
         <div className="retangulo-verdeInfo"></div>
       </div>
 
-      <div className="logo-fb"></div>
-      <div className="logo-fb25"></div>
+      <LogoFb25 />
 
       {/* Player de Música */}
       <div className="player-musica">
@@ -82,7 +82,7 @@ export function Iniciar() {
       {/* Áudio da Música */}
       <audio ref={audioRef}>
         <source src={musicas[musicaAtual].src} type="audio/mp3" />
-      </audio>   
+      </audio>
     </div>
   );
 }
