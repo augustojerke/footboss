@@ -1,9 +1,9 @@
-import { musicas, slidesSelecoes, slidesTimes } from "@renderer/assets/nacionalidadesAssests";
-import BotaoAbrir from "@renderer/components/BotaoAbrir";
-import BotaoCarrossel from "@renderer/components/BotaoCarrossel";
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay, FaStepBackward, FaStepForward } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { musicas, slidesSelecoes, slidesTimes } from "../assets/nacionalidadesAssests";
+import BotaoAbrir from "../components/BotaoAbrir";
+import BotaoCarrossel from "../components/BotaoCarrossel";
 import { LogoFb25 } from "../components/LogoFb25";
 import "../styles/nacionalidade.css";
 
@@ -109,13 +109,13 @@ export function Nacionalidade() {
 
         <div className="botao-avancar">
           {currentCarousel === 1 ? (
-            <BotaoAbrir text="ESCOLHER" size="large" onClick={handleSelect} />
+            <BotaoAbrir text="SELECIONAR" size="large" onClick={handleSelect} />
           ) : (
             <BotaoAbrir
-              text="ESCOLHER"
+              text="SELECIONAR"
               size="large"
               onClick={() => {
-                navigate("/menu"); // Navegar para a próxima página
+                navigate("/menu");
               }}
             />
           )}

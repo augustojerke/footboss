@@ -10,11 +10,11 @@
   }
   
   .nacionalidade-container h1 {
-    font-family: 'Arial', sans-serif; /* Ou a fonte que o botão usa */
-    font-size: 36px;
-    font-weight: bold;
-    color: white;
-    padding-top: 12px; /* Padrão de padding similar ao do botão */
+    font-family: 'Squada One', serif !important;
+    font-size: 60px;
+    font-weight: 400;
+    font-style: normal;
+    color: white; 
     text-align: center;
   }
 
@@ -88,7 +88,7 @@
   }
   
   .carrossel-slide {
-    padding: 150px;
+    padding: 100px;
     display: flex; /* Torna o container flexível */
     justify-content: center; /* Centraliza a imagem horizontalmente */
     align-items: center; /* Centraliza a imagem verticalmente */

@@ -1,8 +1,8 @@
-import { musicas } from "@renderer/assets/nacionalidadesAssests";
-import BotaoMenu from "@renderer/components/BotaoMenu";
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay, FaStepBackward, FaStepForward } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { musicas } from "../assets/nacionalidadesAssests";
+import BotaoMenu from "../components/BotaoMenu";
 import { LogoFb25 } from "../components/LogoFb25";
 import "../styles/menu.css";
 

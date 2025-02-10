@@ -18,14 +18,14 @@ export default function BotaoAbrir({
 }: ButtonProps) {
   return (
     <button
-      className={`bg-black text-white border-4 border-transparent hover:border-white hover:bg-cyan-500 transition duration-100 pt-5 relative text-4xl font-semibold`}
+      className={`bg-black text-white border-4 border-transparent hover:border-white hover:bg-cyan-500 transition duration-100 pt-5 relative text-6xl font-semibold`}
       style={{
         width,
         height,
         top,
         left,
         transform: "translate(-50%, -50%)",
-        textAlign: "left", 
+        textAlign: "left",
       }}
       {...props}
     >

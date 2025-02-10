@@ -1,7 +1,8 @@
-import { musicas } from "@renderer/assets/nacionalidadesAssests";
 import { useEffect, useRef, useState } from "react";
 import { FaPause, FaPlay, FaStepBackward, FaStepForward } from "react-icons/fa";
+import { musicas } from "../assets/nacionalidadesAssests";
 import { LogoFb25 } from "../components/LogoFb25";
+import Select from "../components/Select";
 import "../styles/iniciar.css";
 
 export function Iniciar() {
@@ -51,7 +52,16 @@ export function Iniciar() {
   return (
     <div className="iniciar-container">
       <div className="retangulo-escuro">
-        <div className="retangulo-verde"></div>
+        <p className="texto-retangulo">ESCOLHA SEU CLUBE PARA TREINAR</p>
+        <div className="retangulo-verde">
+          <div className="retangulo-verde">
+            <div className="select-container">
+              <label htmlFor="opcoes" className="select-label">PAÍS:</label>
+              <Select />
+            </div>
+          </div>
+
+        </div>
         <div className="retangulo-verdeInfo"></div>
       </div>
 

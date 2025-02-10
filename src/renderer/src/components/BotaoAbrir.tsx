@@ -7,15 +7,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export default function BotaoAbrir({ text, size = "small", ...props }: ButtonProps) {
   const sizeClass =
-  size === "small"
-    ? "px-4 py-2 text-base" 
-    : size === "large"
-    ? "px-10 py-3 text-2xl" 
-    : "px-10 py-3 text-2xl"; 
+    size === "small"
+      ? "px-4 py-2 text-base"
+      : size === "large"
+        ? "px-8 py-3 text-2xl"
+        : "px-8 py-3 text-2xl";
 
   return (
     <button
-      className={`bg-black text-white rounded-2xl font-semibold ${sizeClass} hover:bg-[#01532c] transition duration-400 text-2xl`}
+      className={`bg-black text-[#ffffff] rounded-3xl ${sizeClass} hover:bg-[#01532c] transition duration-400 text-4xl`}
       {...props}
     >
       {text}

@@ -12,8 +12,8 @@
   /* Retângulo preto transparente */
   .retangulo-escuro {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 40%;
+  left: 45%;
   width: 90%;
   height: 80%;
   background-color: rgba(0, 0, 0, 1);
@@ -23,10 +23,10 @@
 
 .retangulo-verde {
   position: absolute;
-  top: 54%;
-  left: 18.8%;
+  top: 53%;
+  left: 18.5%;
   width: 35%;
-  height: 87%;
+  height: 90%;
   background-color: #01532c;
   transform: translate(-50%, -50%);
 }
@@ -135,6 +135,48 @@ audio {
     transform: translateX(-100%);
   }
 }
+
+.texto-retangulo {
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  position: absolute;
+  top: 4.5%;
+  left: 18%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+.select-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0%;
+  left: 80%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+}
+
+.select-label {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-right: 10px; /* Espaço entre o label e o select */
+}
+
+.select-retangulo {
+  flex: 1; /* Faz o select ocupar o espaço restante */
+  padding: 8px;
+  font-size: 16px;
+  color: black;
+  background-color: white;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+}
+
 
 
 
