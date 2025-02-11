@@ -1,3 +1,5 @@
+import { Tecnico } from "@prisma/client";
+
 export { };
 
 declare global {
@@ -5,7 +7,11 @@ declare global {
           electron: {
                //Atualizar Dados
                atualizarDados: () => Promise<void>
-               onAtualizarDados: (callback: (valor: number) => void) => void;
+               onAtualizarDados: (callback: (valor: number) => void) => void
+
+               //Tecnico
+               listarTecnico: () => Promise<Tecnico[]>
+               listarTecnicoPorId: () => Promise<Tecnico>
           };
      }
 }
