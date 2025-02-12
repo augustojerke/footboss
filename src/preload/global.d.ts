@@ -11,7 +11,7 @@ declare global {
 
                //Tecnico
                listarTecnico: () => Promise<Tecnico[]>
-               listarTecnicoPorId: () => Promise<Tecnico>
+               listarTecnicoPorId: (id: number) => Promise<Tecnico>
           };
      }
 }
