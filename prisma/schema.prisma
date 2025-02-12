@@ -1,46 +1,51 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "sqlite"
   url      = "file:./dev.db"
 }
 
-model Campeonato{
-  camp_id                   Int   @id @default(autoincrement())
-  camp_idsofascore          Int  
+model Campeonato {
+  camp_id                   Int    @id @default(autoincrement())
+  camp_idsofascore          Int
   camp_nome                 String
   camp_divisaoinferior      Int?
   camp_divisaosuperior      Int?
   camp_idtemporadasofascore Int?
   camp_nivel                Int?
+
+  partidas Partida[]
 }
 
 model Time {
-  time_id                Int   @id @default(autoincrement())
+  time_id                Int       @id @default(autoincrement())
   time_idsofascore       Int
   time_nome              String
   time_divisao           Int
-  tec_id                 Int   @unique
+  tec_id                 Int       @unique
   time_cidade            String?
   time_estadio           String?
   time_datafundacao      DateTime?
   time_capacidadeestadio Int?
   time_tag               String?
 
-  tecnico                Tecnico @relation(fields: [tec_id], references: [tec_id])
-  jogadores              Jogador[]
+  tecnico           Tecnico   @relation(fields: [tec_id], references: [tec_id])
+  jogadores         Jogador[]
+  partidasMandante  Partida[] @relation("PartidasMandante")
+  partidasVisitante Partida[] @relation("PartidasVisitante")
 }
 
 model Tecnico {
-  tec_id   Int   @id @default(autoincrement())
+  tec_id   Int    @id @default(autoincrement())
   tec_nome String
 
-  time     Time?
+  time Time?
 }
 
 model Jogador {
-  jog_id             Int   @id @default(autoincrement())
+  jog_id             Int       @id @default(autoincrement())
   jog_nome           String
   time_id            Int
   jog_nomecamisa     String
@@ -54,12 +59,12 @@ model Jogador {
   jog_valormercado   Decimal
   jog_datacontrato   DateTime?
 
-  time               Time @relation(fields: [time_id], references: [time_id])
-  estatistica        Estatistica[]
+  time        Time          @relation(fields: [time_id], references: [time_id])
+  estatistica Estatistica[]
 }
 
-model Estatistica{
-  est_id           Int   @id @default(autoincrement())
+model Estatistica {
+  est_id           Int  @id @default(autoincrement())
   jog_id           Int
   est_overall      Int
   est_ataque       Int?
@@ -67,5 +72,20 @@ model Estatistica{
   est_criatividade Int
   est_ano          Int
 
-  jogador         Jogador @relation(fields: [jog_id], references: [jog_id])
+  jogador Jogador @relation(fields: [jog_id], references: [jog_id])
+}
+
+model Partida {
+  part_id              Int      @id @default(autoincrement())
+  camp_id              Int
+  part_timemandante    Int
+  part_timevisitante   Int
+  part_data            DateTime
+  part_rodada          Int
+  part_placarmandante  Int?
+  part_placarvisitante Int?
+
+  campeonato Campeonato @relation(fields: [camp_id], references: [camp_id])
+  mandante   Time       @relation("PartidasMandante", fields: [part_timemandante], references: [time_id])
+  visitante  Time       @relation("PartidasVisitante", fields: [part_timevisitante], references: [time_id])
 }
