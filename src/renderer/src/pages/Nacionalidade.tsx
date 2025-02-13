@@ -91,6 +91,7 @@ export function Nacionalidade() {
 
   return (
     <div className="nacionalidade-container">
+      <LogoFb25 />
       <div className="retangulo-transparente">
         <h1>{currentCarousel === 1 ? "ESCOLHA O PAÍS DO SEU CLUBE FAVORITO" : "TIMES DO BRASIL"}</h1>
         <div className="carrossel-container">
@@ -100,7 +101,6 @@ export function Nacionalidade() {
               <img
                 src={slides[currentSlide]}
                 alt={`Slide ${currentSlide + 1}`}
-                className="carrossel-imagem"
               />
             </div>
             <BotaoCarrossel direction="right" onClick={handleNext} />
@@ -130,7 +130,7 @@ export function Nacionalidade() {
         </div>
       </div>
 
-      <LogoFb25 />
+
 
       {/* Player de Música */}
       <div className="player-musica">
