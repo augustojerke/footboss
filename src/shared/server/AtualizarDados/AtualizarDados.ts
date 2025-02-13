@@ -1,5 +1,6 @@
 import { Campeonato, Prisma, PrismaClient, Time } from '@prisma/client';
 import axios from 'axios';
+import { criarCampeonatos } from '../Campeonato/campeonato';
 import { criarCalendario } from '../CriarCalendario/CriarCalendario';
 
 const prisma = new PrismaClient()
@@ -7,8 +8,10 @@ const prisma = new PrismaClient()
 export async function atualizarDados(event: any) {
 	await deletarTabelas();
 	event.sender.send("onAtualizarDados", 0);
-	const campeonatos = await prisma.campeonato.findMany();
+	await criarCampeonatos();
 	event.sender.send("onAtualizarDados", 5);
+	const campeonatos = await prisma.campeonato.findMany();
+	event.sender.send("onAtualizarDados", 10);
 
 	await prisma.$transaction(async (tx) => {
 		await Promise.all(
