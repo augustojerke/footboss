@@ -8,4 +8,8 @@ contextBridge.exposeInMainWorld('electron', {
   //Atualizar Dados
   atualizarDados: () => ipcRenderer.invoke('atualizar-dados'),
   onAtualizarDados: (callback) => ipcRenderer.on("onAtualizarDados", (_, valor) => callback(valor)),
+
+  //Tecnico
+  listarTecnicos: () => ipcRenderer.invoke("listarTecnicos"),
+  listarTecnicoPorId: (id: number) => ipcRenderer.invoke("listarTecnicoPorId", id)
 });

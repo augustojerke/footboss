@@ -1,5 +1,6 @@
 import { electronApp, is, optimizer } from '@electron-toolkit/utils';
 import { atualizarDadosIPC } from '@shared/server/AtualizarDados/AtualizarDadosIPC';
+import { tecnicoIPC } from '@shared/server/Tecnico/TecnicoIPC';
 import { app, BrowserWindow, shell } from 'electron';
 import { join } from 'path';
 import icon from '../../resources/icon.png?asset';
@@ -48,6 +49,7 @@ app.whenReady().then(() => {
   })
 
   atualizarDadosIPC();
+  tecnicoIPC();
 
   createWindow();
 

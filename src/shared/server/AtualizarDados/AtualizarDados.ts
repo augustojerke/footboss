@@ -1,35 +1,38 @@
 import { Campeonato, Prisma, PrismaClient, Time } from '@prisma/client';
 import axios from 'axios';
+import { criarCalendario } from '../CriarCalendario/CriarCalendario';
 
 const prisma = new PrismaClient()
 
 export async function atualizarDados(event: any) {
 	await deletarTabelas();
-	event.sender.send("onAtualizarDados", 0)
+	event.sender.send("onAtualizarDados", 0);
 	const campeonatos = await prisma.campeonato.findMany();
-	event.sender.send("onAtualizarDados", 5)
+	event.sender.send("onAtualizarDados", 5);
 
 	await prisma.$transaction(async (tx) => {
 		await Promise.all(
 			campeonatos.map(async (c) => {
 				await cadastrarTimes(tx, c);
-				event.sender.send("onAtualizarDados", 15)
+				event.sender.send("onAtualizarDados", 15);
 			})
 		);
 
 		const times = await tx.time.findMany();
-		event.sender.send("onAtualizarDados", 30)
+		event.sender.send("onAtualizarDados", 30);
 		await Promise.all(
 			times.map(async (t) => {
 				await cadastrarJogadores(tx, t);
-				event.sender.send("onAtualizarDados", 60)
+				event.sender.send("onAtualizarDados", 60);
 			})
 		);
 
 		await balancearMelhoresJogadores(tx);
-		event.sender.send("onAtualizarDados", 90)
+		event.sender.send("onAtualizarDados", 80);
 		await preencherJogadoresZerados(tx);
-		event.sender.send("onAtualizarDados", 100)
+		event.sender.send("onAtualizarDados", 90);
+		await criarCalendario(tx);
+		event.sender.send("onAtualizarDados", 100);
 	}, {
 		timeout: 10000000
 	});
@@ -339,6 +342,8 @@ async function preencherJogadoresZerados(tx: Prisma.TransactionClient) {
 }
 
 async function deletarTabelas() {
+	await prisma.partida.deleteMany();
+	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Partida';`
 	await prisma.estatistica.deleteMany();
 	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Estatistica';`
 	await prisma.jogador.deleteMany();
