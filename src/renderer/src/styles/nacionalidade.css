@@ -33,6 +33,7 @@
   min-height: 100px;
   top: -6vh;
   left: 1vw;
+  position: fixed;
 }
 
 .logo-fb25 {
@@ -49,6 +50,7 @@
   bottom: -6.5vh;
   left: 50%;
   transform: translateX(-50%);
+  position: fixed;
 }
   
 .retangulo-transparente h1 {
@@ -122,12 +124,6 @@
 .carrossel-botao:hover {
   transform: scale(1.1);
 }
-
-
-
-
-
-
   
   audio {
     width: 100%; /* Ajusta o player de áudio para a largura do container */
