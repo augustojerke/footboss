@@ -84,6 +84,7 @@ model Partida {
   part_rodada          Int
   part_placarmandante  Int?
   part_placarvisitante Int?
+  part_ano             Int
 
   campeonato Campeonato @relation(fields: [camp_id], references: [camp_id])
   mandante   Time       @relation("PartidasMandante", fields: [part_timemandante], references: [time_id])
