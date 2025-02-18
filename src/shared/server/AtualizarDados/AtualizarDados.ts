@@ -355,4 +355,6 @@ async function deletarTabelas() {
 	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Time';`
 	await prisma.tecnico.deleteMany();
 	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Tecnico';`
+	await prisma.campeonato.deleteMany();
+	await prisma.$executeRaw`DELETE FROM sqlite_sequence WHERE name='Campeonato';`
 }
