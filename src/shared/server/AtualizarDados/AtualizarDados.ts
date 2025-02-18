@@ -1,6 +1,6 @@
 import { Campeonato, Prisma, PrismaClient, Time } from '@prisma/client';
 import axios from 'axios';
-import { criarCampeonatos } from '../Campeonato/campeonato';
+import { criarCampeonatos } from '../Campeonato/Campeonato';
 import { criarCalendario } from '../CriarCalendario/CriarCalendario';
 
 const prisma = new PrismaClient()
@@ -185,7 +185,7 @@ async function calcularOverallGoleiro(est: any, balanco: any) {
 }
 
 async function cadastrarTecnico(tx: Prisma.TransactionClient, nome: string) {
-	return await tx.tecnico.create({ data: { tec_nome: nome } })
+	return await tx.tecnico.create({ data: { tec_nome: nome ?? "" } })
 }
 
 async function buscarInfosTime(idsofascore: number) {
