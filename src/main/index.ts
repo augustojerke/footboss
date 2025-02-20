@@ -1,6 +1,10 @@
 import { electronApp, is, optimizer } from '@electron-toolkit/utils';
 import { atualizarDadosIPC } from '@shared/server/AtualizarDados/AtualizarDadosIPC';
+import { campeonatoIPC } from '@shared/server/Campeonato/CampeonatoIPC';
+import { estatisticaIPC } from '@shared/server/Estatistica/EstatisticaIPC';
+import { jogadorIPC } from '@shared/server/Jogador/JogadorIPC';
 import { tecnicoIPC } from '@shared/server/Tecnico/TecnicoIPC';
+import { timeIPC } from '@shared/server/Time/TimeIPC';
 import { app, BrowserWindow, shell } from 'electron';
 import { join } from 'path';
 import icon from '../../resources/icon.png?asset';
@@ -50,6 +54,10 @@ app.whenReady().then(() => {
 
   atualizarDadosIPC();
   tecnicoIPC();
+  jogadorIPC();
+  timeIPC();
+  campeonatoIPC();
+  estatisticaIPC();
 
   createWindow();
 

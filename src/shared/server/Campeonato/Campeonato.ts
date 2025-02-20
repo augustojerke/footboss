@@ -38,3 +38,7 @@ export async function criarCampeonatos() {
           });
      }
 }
+
+export async function listarCampeonatosPorId(id_camp: number) {
+     return await prisma.campeonato.findUnique({ where: { camp_id: id_camp } })
+}
